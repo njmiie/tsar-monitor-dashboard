@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>服务器监控数据可视化大屏</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <h1>服务器监控数据可视化大屏</h1>
+  <div class="sub">TSAR Monitor Dashboard · host_detail × mod_detail × tsar_detail</div>
+  <div class="time" id="clock"></div>
+</div>
+
+<!-- 实时控制栏 -->
+<div class="rt-bar">
+  <div class="rt-left">
+    <span class="live-dot" id="live-dot"></span>
+    <span class="live-label" id="live-label">LIVE</span>
+    <span class="rt-info" id="rt-info">当前时段: -- · 第 0 轮</span>
+  </div>
+  <div class="rt-right">
+    <span class="rt-progress-wrap"><span class="rt-progress" id="rt-progress"></span></span>
+    <button class="rt-btn" id="btn-toggle">暂停</button>
+    <button class="rt-btn" id="btn-speed" data-speed="5000">5s/次</button>
+  </div>
+</div>
+
+<div style="padding:16px">
+<!-- KPI -->
+<div class="kpi-row">
+  <div class="kpi"><div class="icon">🖥️</div><div class="val" id="kpi-host">--</div><div class="lbl">监控主机数</div></div>
+  <div class="kpi"><div class="icon">📊</div><div class="val" id="kpi-mod">--</div><div class="lbl">监控指标数</div></div>
+  <div class="kpi"><div class="icon">📝</div><div class="val" id="kpi-record">--</div><div class="lbl">采集记录数</div></div>
+  <div class="kpi"><div class="icon">⚡</div><div class="val" id="kpi-cpu">--%</div><div class="lbl">平均CPU使用率</div></div>
+  <div class="kpi"><div class="icon">💾</div><div class="val" id="kpi-mem">--MB</div><div class="lbl">平均内存使用</div></div>
+</div>
+
+<div class="container">
+  <!-- CPU趋势 -->
+  <div class="panel span-2" style="min-height:300px">
+    <div class="panel-title">CPU使用率趋势 (7天 × 24小时)</div>
+    <div class="panel-body"><div id="chart-cpu" class="chart"></div></div>
+  </div>
+  <!-- 各主机CPU -->
+  <div class="panel">
+    <div class="panel-title">各主机CPU均值</div>
+    <div class="panel-body"><div id="chart-hostcpu" class="chart"></div></div>
+  </div>
+  <!-- 指标分布 -->
+  <div class="panel">
+    <div class="panel-title">指标分类分布</div>
+    <div class="panel-body"><div id="chart-dist" class="chart"></div></div>
+  </div>
+
+  <!-- 内存仪表盘 -->
+  <div class="panel">
+    <div class="panel-title">内存使用率</div>
+    <div class="panel-body"><div id="chart-mem" class="chart"></div></div>
+  </div>
+  <!-- 磁盘使用率 -->
+  <div class="panel">
+    <div class="panel-title">各磁盘平均使用率</div>
+    <div class="panel-body"><div id="chart-disk" class="chart"></div></div>
+  </div>
+  <!-- 网络带宽 -->
+  <div class="panel span-2">
+    <div class="panel-title">网络带宽趋势 (入站/出站)</div>
+    <div class="panel-body"><div id="chart-net" class="chart"></div></div>
+  </div>
+
+  <!-- 负载趋势 -->
+  <div class="panel">
+    <div class="panel-title">系统负载趋势 (1/5/15分钟)</div>
+    <div class="panel-body"><div id="chart-load" class="chart"></div></div>
+  </div>
+  <!-- Top5雷达 -->
+  <div class="panel">
+    <div class="panel-title">CPU最高Top5主机雷达</div>
+    <div class="panel-body"><div id="chart-radar" class="chart"></div></div>
+  </div>
+  <!-- 主机状态表 -->
+  <div class="panel span-2">
+    <div class="panel-title">主机状态总览</div>
+    <div class="panel-body" style="overflow:auto;max-height:260px">
+      <table id="host-table">
+        <thead><tr><th>主机ID</th><th>负责人</th><th>型号</th><th>机房</th><th>CPU%</th><th>内存MB</th><th>网络</th><th>负载</th><th>状态</th></tr></thead>
+        <tbody><tr><td colspan="9" class="loading"><span class="spinner"></span> 加载中...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

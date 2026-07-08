@@ -1,0 +1,7 @@
+# -*- coding: utf-8 -*-
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+*.log
+.DS_Store

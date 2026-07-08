@@ -1,0 +1,7 @@
+# MySQL 数据集（tsar_monitor 库初始数据）
+
+- host_detail：20 台主机
+- mod_detail：55 个指标
+- tsar_detail：7.9 万条采集记录
+
+通过 `python import_data.py` 一键从原始 .dat 加工并写入 MySQL。
